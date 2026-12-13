@@ -1,0 +1,18 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "Daily orders and revenue by order status, used for reporting",
+  assertions: {
+    nonNull: ["order_date", "total_revenue"]
+  }
+}
+
+SELECT
+  o.order_date,
+  o.status,
+  COUNT(DISTINCT o.order_id) AS total_orders,
+  ROUND(SUM(i.sale_price), 2) AS total_revenue
+FROM ${ref("stg_orders")} o
+JOIN ${ref("stg_order_items")} i
+  ON o.order_id = i.order_id
+GROUP BY o.order_date, o.status

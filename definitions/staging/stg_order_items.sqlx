@@ -1,0 +1,16 @@
+config {
+  type: "table",
+  schema: "staging",
+  description: "Cleaned order line items",
+  assertions: {
+    uniqueKey: ["order_item_id"],
+    nonNull: ["order_item_id", "order_id", "sale_price"]
+  }
+}
+
+SELECT
+  id AS order_item_id,
+  order_id,
+  product_id,
+  sale_price
+FROM ${ref("order_items")}
