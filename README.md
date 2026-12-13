@@ -17,3 +17,17 @@ Dataform assertions check for duplicate IDs (orders, order items) and null value
 
 ## Tools
 BigQuery, Dataform, SQL, GitHub
+
+## Screenshots
+
+**Dependency graph**
+![Compiled graph](compiled-graph.png)
+
+**Successful run: 3 tables, 5 assertions**
+![Run success](run-success.png)
+
+**Output: daily_sales preview**
+![daily_sales preview](daily-sales-preview.png)
+
+**Orders and revenue by status**
+![Status summary](status-summary.png)
